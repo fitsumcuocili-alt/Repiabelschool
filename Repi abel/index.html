@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repi Abel School | Addis Ababa</title>
+    
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #3b82f6;
+            --primary-hover: #60a5fa;
+            --accent: #38bdf8;
+            --border: #334155;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            --transition: 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Utility Layouts */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+
+        /* Top Bar & Header */
+        .top-bar {
+            padding: 10px 5%;
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .brand img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            object-fit: cover;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background-color: var(--accent);
+            transition: width var(--transition);
+        }
+
+        nav a:hover::after { width: 100%; }
+
+        /* Hero Section */
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), 
+                        url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: #e2e8f0;
+        }
+
+        /* Buttons & Cards */
+        .btn-primary, .btn-reset {
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 1rem;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-3px);
+        }
+
+        .btn-reset {
+            background-color: transparent;
+            border: 2px solid var(--border);
+            color: var(--text-color);
+        }
+
+        .btn-reset:hover { background-color: var(--border); }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-body { padding: 25px; }
+        .card-body h3 { margin-bottom: 10px; font-size: 1.25rem; }
+        .card-body p { color: var(--text-muted); font-size: 0.95rem; }
+
+        .teacher-card { text-align: center; padding-top: 30px; }
+        .teacher-card .card-body { padding-top: 10px; }
+        .teacher-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 15px;
+            border: 4px solid var(--primary);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            display: block;
+        }
+
+        .role-text {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* About Section Layout */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .vision-mission {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .about-img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Form Controls */
+        .form-container {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .full-width { grid-column: span 2; }
+
+        label { font-weight: 600; font-size: 0.9rem; }
+
+        input, select, textarea {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-top: 5px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-color);
+            color: var(--text-muted);
+            padding: 50px 20px 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-column h4 { color: #fff; font-size: 1.2rem; margin-bottom: 20px; }
+        .footer-column p, .footer-column a {
+            color: var(--text-muted);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .footer-column a:hover { color: var(--accent); }
+
+        .social-icons { display: flex; gap: 15px; margin-top: 15px; }
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background-color: var(--card-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--card-bg);
+            font-size: 0.85rem;
+        }
+
+        /* Animations & Responsive */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 15px; }
+            .about-grid, .form-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+            .hero-content h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Utility Bar -->
+    <div class="top-bar">
+        <div><i class="fa-solid fa-location-dot"></i> Kolfe Keraniyo Sub-City, Addis Ababa, Ethiopia</div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="nav-container">
+            <a href="#home" class="brand">
+                <img src="https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?auto=format&fit=crop&w=100&q=80" alt="Repi Abel School Logo">
+                <span>Repi Abel School</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#teachers">Teachers</a></li>
+                    <li><a href="#admission">Admission</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Welcome to Repi Abel School</h1>
+                <p>Empowering minds, building character, and cultivating future leaders in the heart of Addis Ababa.</p>
+                <a href="#admission" class="btn-primary">Apply For Admission</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="container reveal">
+            <div class="section-title">
+                <h2>About Our School</h2>
+            </div>
+            <div class="about-grid">
+                <div>
+                    <h3>Short History</h3>
+                    <p style="margin-bottom: 15px; color: var(--text-muted);">
+                        Founded in Addis Ababa, Repi Abel School has provided quality education for over a decade. We are committed to nurturing intellectual curiosity, ethical values, and holistic development among all our students.
+                    </p>
+                    <div class="vision-mission">
+                        <div>
+                            <h4><i class="fa-solid fa-eye" style="color: var(--accent);"></i> Vision</h4>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">To be a leading educational hub in Ethiopia, generating world-class innovators and ethical citizens.</p>
+                        </div>
+                        <div>
+                            <h4><i class="fa-solid fa-bullseye" style="color: var(--accent);"></i> Mission</h4>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">To provide a rigorous, balanced curriculum supported by interactive modern pedagogy.</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=600&q=80" alt="Classroom environment" class="about-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section id="courses" class="container reveal">
+            <div class="section-title">
+                <h2>Academic Programs</h2>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=500&q=80" alt="Mathematics" class="card-img">
+                    <div class="card-body">
+                        <h3>Mathematics</h3>
+                        <p>Comprehensive algebra, geometry, analytical logic, and advanced problem-solving techniques.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=500&q=80" alt="English Language" class="card-img">
+                    <div class="card-body">
+                        <h3>English</h3>
+                        <p>Developing fluency, literature comprehension, grammar excellence, and professional writing skills.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?auto=format&fit=crop&w=500&q=80" alt="Physics" class="card-img">
+                    <div class="card-body">
+                        <h3>Physics</h3>
+                        <p>Exploring classical mechanics, thermodynamics, electricity, and practical laboratory methods.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=500&q=80" alt="Chemistry" class="card-img">
+                    <div class="card-body">
+                        <h3>Chemistry</h3>
+                        <p>Understanding atomic structure, chemical reactions, organic chemistry, and safety protocols.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=500&q=80" alt="Biology" class="card-img">
+                    <div class="card-body">
+                        <h3>Biology</h3>
+                        <p>Investigating ecosystems, cellular biology, human anatomy, and environmental science.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=500&q=80" alt="Computer Science" class="card-img">
+                    <div class="card-body">
+                        <h3>Computer Science</h3>
+                        <p>Hands-on computational thinking, algorithms, introductory web development, and IT literacy.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teachers Section -->
+        <section id="teachers" class="container reveal">
+            <div class="section-title">
+                <h2>Our Experienced Educators</h2>
+            </div>
+            <div class="grid-3">
+                <div class="card teacher-card">
+                    <img src="images/photo_2026-08-10_20-35-37.jpg" alt="Mr. Bekuremaryam" class="teacher-img">
+                    <div class="card-body">
+                        <h3>Mr. Bekuremaryam</h3>
+                        <p class="role-text">English Department Lead</p>
+                        <p style="margin-top: 8px;">Dedicated to enriching communication and classical literature understanding.</p>
+                    </div>
+                </div>
+                <div class="card teacher-card">
+                    <img src="images/photo_2026-08-10_20-36-14.jpg" alt="Mr. Mekonen" class="teacher-img">
+                    <div class="card-body">
+                        <h3>Mr. Mekonen</h3>
+                        <p class="role-text">Maths Teacher</p>
+                        <p style="margin-top: 8px;">Committed to guiding students through comprehensive analytical mathematics and problem solving.</p>
+                    </div>
+                </div>
+                <div class="card teacher-card">
+                    <img src="images/photo_2026-08-10_20-36-24.jpg" alt="Mr. Melaku" class="teacher-img">
+                    <div class="card-body">
+                        <h3>Mr. Melaku</h3>
+                        <p class="role-text">Economics Teacher</p>
+                        <p style="margin-top: 8px;">Inspiring students with deep insights into market dynamics, financial systems, and global trade.</p>
+                    </div>
+                </div>
+                <div class="card teacher-card">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" alt="Mr. Dawit" class="teacher-img">
+                    <div class="card-body">
+                        <h3>Mr. Dawit</h3>
+                        <p class="role-text">Physics Teacher</p>
+                        <p style="margin-top: 8px;">Engaging students with classical mechanics, electromagnetism, and hands-on laboratory experiments.</p>
+                    </div>
+                </div>
+                <div class="card teacher-card">
+                    <img src="images/photo_2026-08-10_20-36-41.jpg" alt="Mr. Elias" class="teacher-img">
+                    <div class="card-body">
+                        <h3>Mr. Elias</h3>
+                        <p class="role-text">History Teacher</p>
+                        <p style="margin-top: 8px;">Uncovering global histories and historical context to encourage critical analysis of the past.</p>
+                    </div>
+                </div>
+                <div class="card teacher-card">
+                    <img src="images/photo_2026-08-10_21-21-38.jpg" alt="Mr. Negasi" class="teacher-img">
+                    <div class="card-body">
+                        <h3>Mr. Negasi</h3>
+                        <p class="role-text">Biology Teacher</p>
+                        <p style="margin-top: 8px;">Passionate about guiding students through life sciences, cellular biology, and practical lab studies.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admission Form Section -->
+        <section id="admission" class="container reveal">
+            <div class="section-title">
+                <h2>Online Student Registration</h2>
+            </div>
+            <div class="form-container">
+                <form action="#" method="post" enctype="multipart/form-data" onsubmit="event.preventDefault(); alert('Application Submitted Successfully!');">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="fullname">Full Name</label>
+                            <input type="text" id="fullname" placeholder="e.g., Abebe Bikila" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="student@repiabelschool.edu.et" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="+251 911 000 000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" min="5" max="20" placeholder="e.g., 15" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="gender" value="Male" required> Male</label>
+                                <label><input type="radio" name="gender" value="Female"> Female</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="dob">Date of Birth</label>
+                            <input type="date" id="dob" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="grade">Grade / Class</label>
+                            <select id="grade" required>
+                                <option value="">-- Select Target Grade --</option>
+                                <option value="Grade 9">Grade 9</option>
+                                <option value="Grade 10">Grade 10</option>
+                                <option value="Grade 11">Grade 11</option>
+                                <option value="Grade 12">Grade 12</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="address">Address</label>
+                            <textarea id="address" rows="3" placeholder="Sub-City, Woreda, House No., Addis Ababa"></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="photo">Upload Student Photo</label>
+                            <input type="file" id="photo" accept="image/*">
+                        </div>
+                        <div class="form-group full-width">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="rules" required>
+                                <label for="rules">I accept all Repi Abel School rules and institutional guidelines.</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button type="submit" class="btn-primary">Submit Application</button>
+                        <button type="reset" class="btn-reset">Reset Form</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>Repi Abel School</h4>
+                <p>Nurturing young minds to construct a brighter future. Committed to educational innovation in Ethiopia.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Contact Details</h4>
+                <p><i class="fa-solid fa-location-dot"></i> Repi, Kolfe Keraniyo, Addis Ababa</p>
+                <p><i class="fa-solid fa-phone"></i> +251 (0) 11 348 0123</p>
+                <p><i class="fa-solid fa-envelope"></i> info@repiabelschool.edu.et</p>
+            </div>
+            <div class="footer-column">
+                <h4>Connect With Us</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Repi Abel School. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal');
+            const windowHeight = window.innerHeight;
+            reveals.forEach(el => {
+                if (el.getBoundingClientRect().top < windowHeight - 150) {
+                    el.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+    </script>
+</body>
+</html>
